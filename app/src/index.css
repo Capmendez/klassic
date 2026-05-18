@@ -172,12 +172,12 @@
 /* Section base */
 .section-pinned {
   position: relative;
-  width: 100vw;
-  height: 100vh;
-  overflow: hidden;
+  width: 100%;
+  min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: visible;
 }
 
 /* Responsive typography */
@@ -206,9 +206,32 @@
   transform: scale(1.05) rotate(-2deg);
 }
 
-/* Circular text */
+/* Circular text and float animations */
+@keyframes rotate-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
 .circular-text {
-  animation: rotate-slow 20s linear infinite;
+  animation: rotate-slow 25s linear infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(1deg); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Premium Glassmorphic utilities */
+.glass-card {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.6);
 }
 
 /* Scribble underline SVG */
@@ -253,3 +276,129 @@ html.lenis, html.lenis body {
 .lenis.lenis-scrolling iframe {
   pointer-events: none;
 }
+
+/* ==========================================
+   Antigravity Premium Cyber-Streetwear Additions
+   ========================================== */
+
+/* Cyber Grid background */
+.cyber-grid {
+  background-size: 45px 45px;
+  background-image: 
+    linear-gradient(to right, rgba(246, 246, 247, 0.015) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(246, 246, 247, 0.015) 1px, transparent 1px);
+}
+
+/* Mouse cursor follower radial glow */
+.mouse-follower-glow {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(124, 255, 46, 0.09) 0%, rgba(216, 29, 53, 0.02) 40%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s, height 0.3s;
+  mix-blend-mode: screen;
+}
+
+/* Simulated swap widget layout */
+.cyber-input {
+  background: rgba(11, 11, 13, 0.85);
+  border: 1px solid rgba(246, 246, 247, 0.08);
+  color: #F6F6F7;
+  font-family: 'Space Mono', monospace;
+  transition: all 0.3s ease;
+}
+.cyber-input:focus {
+  border-color: #7CFF2E;
+  box-shadow: 0 0 12px rgba(124, 255, 46, 0.2);
+}
+
+/* Green candle animation for swap success toast */
+@keyframes green-candle {
+  0% { transform: scaleY(0); background-color: #7CFF2E; box-shadow: 0 0 0px #7CFF2E; }
+  50% { transform: scaleY(1.25); background-color: #7CFF2E; box-shadow: 0 0 25px #7CFF2E; }
+  100% { transform: scaleY(1); background-color: #7CFF2E; box-shadow: 0 0 10px #7CFF2E; }
+}
+
+.animate-green-candle {
+  animation: green-candle 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  transform-origin: bottom;
+}
+
+/* Live Terminal logs styling */
+.terminal-window {
+  background: rgba(11, 11, 13, 0.92);
+  border: 1px solid rgba(124, 255, 46, 0.15);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.65), inset 0 0 16px rgba(124, 255, 46, 0.03);
+}
+
+.terminal-header {
+  border-bottom: 1px solid rgba(124, 255, 46, 0.15);
+  background: rgba(11, 11, 13, 0.95);
+}
+
+.terminal-body {
+  font-family: 'Space Mono', monospace;
+  color: #7CFF2E;
+}
+
+.terminal-row {
+  opacity: 0;
+  transform: translateY(8px);
+  animation: log-fade-in 0.3s ease forwards;
+}
+
+@keyframes log-fade-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mascot clothing visual filters */
+.outfit-active {
+  box-shadow: 0 0 20px rgba(124, 255, 46, 0.35);
+  border-color: #7CFF2E !important;
+}
+
+/* Premium neon accent gradient */
+.border-neon-gradient {
+  position: relative;
+  background: #141419;
+  border-radius: 18px;
+}
+.border-neon-gradient::before {
+  content: '';
+  position: absolute;
+  top: -1px; left: -1px; right: -1px; bottom: -1px;
+  border-radius: 19px;
+  background: linear-gradient(135deg, #7CFF2E, #D81D35);
+  z-index: -1;
+  opacity: 0.12;
+  transition: opacity 0.3s ease;
+}
+.border-neon-gradient:hover::before {
+  opacity: 0.35;
+}
+
+/* Animated scanner line effect */
+.scanner-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(124, 255, 46, 0.8), transparent);
+  animation: scan-vertical 4s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes scan-vertical {
+  0% { top: 0%; }
+  50% { top: 100%; }
+  100% { top: 0%; }
+}
+
